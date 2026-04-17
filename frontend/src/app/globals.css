@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rose-50: #fff1f2;
+  --color-rose-100: #ffe4e6;
+  --color-rose-200: #fecdd3;
+  --color-rose-300: #fda4af;
+  --color-rose-400: #fb7185;
+  --color-rose-500: #f43f5e;
+  --color-rose-600: #e11d48;
+  --color-rose-700: #be123c;
+  
+  --color-lavender-50: #faf5ff;
+  --color-lavender-100: #f3e8ff;
+  --color-lavender-200: #e9d5ff;
+  --color-lavender-300: #d8b4fe;
+  --color-lavender-400: #c084fc;
+  --color-lavender-500: #a855f7;
+  --color-lavender-600: #9333ea;
+  --color-lavender-700: #7e22ce;
+
+  --color-mint-50: #f0fdfa;
+  --color-mint-100: #ccfbf1;
+  --color-mint-200: #99f6e4;
+  --color-mint-300: #5eead4;
+  --color-mint-400: #2dd4bf;
+  --color-mint-500: #14b8a6;
+  --color-mint-600: #0d9488;
+  --color-mint-700: #0f766e;
+
+  --color-peach-50: #fff7ed;
+  --color-peach-100: #ffedd5;
+  --color-peach-200: #fed7aa;
+  --color-peach-300: #fdba74;
+  --color-peach-400: #fb923c;
+  --color-peach-500: #f97316;
+  --color-peach-600: #ea580c;
+  --color-peach-700: #c2410c;
+
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #e0f2fe;
+  --color-sky-200: #bae6fd;
+  --color-sky-300: #7dd3fc;
+  --color-sky-400: #38bdf8;
+  --color-sky-500: #0ea5e9;
+  --color-sky-600: #0284c7;
+  --color-sky-700: #0369a1;
+}
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+    --card: #ffffff;
+    --card-foreground: #171717;
+    --primary: var(--color-rose-500);
+    --primary-light: var(--color-rose-100);
+    --primary-foreground: #ffffff;
+    --muted: #f5f5f5;
+    --muted-foreground: #737373;
+    --border: #e5e5e5;
+  }
+
+  /* Dark mode generic */
+  .dark {
+    --background: #111827;
+    --foreground: #f9fafb;
+    --card: #1f2937;
+    --card-foreground: #f9fafb;
+    --muted: #374151;
+    --muted-foreground: #9ca3af;
+    --border: #374151;
+  }
+
+  /* Theme overrides */
+  .theme-rose {
+    --primary: var(--color-rose-500);
+    --primary-light: var(--color-rose-100);
+  }
+  .dark .theme-rose {
+    --primary: var(--color-rose-400);
+    --primary-light: var(--color-rose-900);
+  }
+
+  .theme-lavender {
+    --primary: var(--color-lavender-500);
+    --primary-light: var(--color-lavender-100);
+  }
+  .dark .theme-lavender {
+    --primary: var(--color-lavender-400);
+    --primary-light: var(--color-lavender-900);
+  }
+
+  .theme-mint {
+    --primary: var(--color-mint-500);
+    --primary-light: var(--color-mint-100);
+  }
+  .dark .theme-mint {
+    --primary: var(--color-mint-400);
+    --primary-light: var(--color-mint-900);
+  }
+
+  .theme-peach {
+    --primary: var(--color-peach-500);
+    --primary-light: var(--color-peach-100);
+  }
+  .dark .theme-peach {
+    --primary: var(--color-peach-400);
+    --primary-light: var(--color-peach-900);
+  }
+
+  .theme-sky {
+    --primary: var(--color-sky-500);
+    --primary-light: var(--color-sky-100);
+  }
+  .dark .theme-sky {
+    --primary: var(--color-sky-400);
+    --primary-light: var(--color-sky-900);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    /* Mobile-first, prevent pull-to-refresh on mobile if we want PWA feel */
+    overscroll-behavior-y: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Hide scrollbar for clean UI but allow scrolling */
+  ::-webkit-scrollbar {
+    width: 0px;
+    background: transparent; /* make scrollbar invisible */
+  }
+}
+
+/* Utilities for dynamic theme applying */
+.bg-primary { background-color: var(--primary); }
+.text-primary { color: var(--primary); }
+.border-primary { border-color: var(--primary); }
+.bg-primary-light { background-color: var(--primary-light); }
